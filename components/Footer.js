@@ -90,8 +90,8 @@ export default function Footer({ locale = "en" }) {
         <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
           <span>{t.copyright}</span>
           <div className="flex gap-5">
-            <Link href="#" className="hover:text-white">{t.privacy}</Link>
-            <Link href="#" className="hover:text-white">{t.terms}</Link>
+            <Link href={`${prefix}/privacy-policy`} className="hover:text-white">{t.privacy}</Link>
+            <Link href={`${prefix}/terms-of-use`} className="hover:text-white">{t.terms}</Link>
           </div>
         </div>
       </div>
