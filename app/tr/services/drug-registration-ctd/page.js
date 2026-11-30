@@ -22,8 +22,6 @@ const whyUs = [
   "Regülasyon ve ürün geliştirme ihtiyaçlarına özel, projeye özgü çözümler."
 ];
 
-const faqs = [];
-
 const related = [
   { title: "Toksikolojik Risk Değerlendirmesi", href: "/services/toxicological-risk-assessment" },
   { title: "Klinik ve Farmakolojik Değerlendirme", href: "/services/clinical-pharmacological-evaluation" },
@@ -34,14 +32,13 @@ export default function Page() {
   return (
     <ServiceDetailLayout
       eyebrow="İlaç Ruhsat Dosyaları ve CTD"
-      title="İlaç Ruhsat Dosyaları ve CTD"
+      title="Ruhsat Dosyaları İçin Bilimsel Yazım ve Toksikoloji Desteği"
       subtitle="AB ve Türkiye ruhsat başvuruları için CTD 2.4 Klinik Dışı Genel Bakış raporu, klinik dışı uzman beyanı ve CTD 2.5 Klinik Genel Bakış bilimsel yazım desteği"
-      overview={[
-        "AB ve Türkiye ruhsat başvuruları için CTD 2.4 Klinik Dışı Genel Bakış raporu, klinik dışı uzman beyanı ve CTD 2.5 Klinik Genel Bakış bilimsel yazım desteği"
-      ]}
+      overview={[]}
       services={services}
+      columns={4}
       whyUs={whyUs}
-      faqs={faqs}
+      faqs={[]}
       related={related}
       ctaTitle="Bağımsız bilimsel uzmanlık mı arıyorsunuz?"
       ctaText="Her ürün kendine özgü toksikolojik ve regülasyon zorlukları taşır. Uzmanlarımız; ürün güvenliliğini, regülasyon uyumunu ve başarılı ürün geliştirmeyi desteklemek üzere tasarlanmış, kişiselleştirilmiş ve kanıta dayalı çözümler sunar."
