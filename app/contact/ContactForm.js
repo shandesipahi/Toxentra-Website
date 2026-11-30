@@ -176,7 +176,7 @@ export default function ContactForm({ locale = "en" }) {
           <input name="consent" required type="checkbox" className="mt-1 w-4 h-4 rounded border-slate-300" />
           <span>
             {t.consentPre}{" "}
-            <a href="#" className="underline text-green-dark">{t.consentLink}</a>.
+            <a href={locale === "en" ? "/privacy-policy" : `/${locale}/privacy-policy`} className="underline text-green-dark">{t.consentLink}</a>.
           </span>
         </label>
 
