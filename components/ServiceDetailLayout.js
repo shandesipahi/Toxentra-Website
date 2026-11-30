@@ -3,6 +3,42 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
+const LABELS = {
+  en: {
+    cta: "Request a Consultation",
+    included: "What's Included",
+    services: "Our Services",
+    whyEyebrow: "Why TOXENTRA",
+    whyTitle: "Why Choose TOXENTRA?",
+    faqEyebrow: "Questions",
+    faqTitle: "FAQ",
+    relEyebrow: "Related Services",
+    relTitle: "Explore Related Services",
+  },
+  tr: {
+    cta: "Danışmanlık Talep Edin",
+    included: "Neler Dahil",
+    services: "Hizmetlerimiz",
+    whyEyebrow: "Neden TOXENTRA",
+    whyTitle: "Neden TOXENTRA'yı Seçmelisiniz?",
+    faqEyebrow: "Sorular",
+    faqTitle: "Sık Sorulan Sorular",
+    relEyebrow: "İlgili Hizmetler",
+    relTitle: "İlgili Hizmetleri Keşfedin",
+  },
+  ar: {
+    cta: "اطلب استشارة",
+    included: "ما الذي تشمله الخدمة",
+    services: "خدماتنا",
+    whyEyebrow: "لماذا TOXENTRA",
+    whyTitle: "لماذا تختار TOXENTRA؟",
+    faqEyebrow: "الأسئلة",
+    faqTitle: "الأسئلة الشائعة",
+    relEyebrow: "خدمات ذات صلة",
+    relTitle: "استكشف الخدمات ذات الصلة",
+  },
+};
+
 function Eyebrow({ children }) {
   return (
     <span className="text-xs font-semibold tracking-widest uppercase text-green">
@@ -22,10 +58,14 @@ export default function ServiceDetailLayout({
   related,
   ctaTitle,
   ctaText,
+  columns = 3,
+  locale = "en",
 }) {
+  const t = LABELS[locale] || LABELS.en;
+  const prefix = locale === "en" ? "" : `/${locale}`;
   return (
     <>
-      <Navbar active="Services" />
+      <Navbar active="services" locale={locale} />
 
       {/* HERO */}
       <section className="max-w-4xl mx-auto px-6 pt-16 pb-14 text-center">
@@ -36,30 +76,32 @@ export default function ServiceDetailLayout({
         <div className="w-14 h-[3px] mx-auto mb-6 bg-green" />
         <p className="text-slate-600 leading-relaxed text-lg mb-8">{subtitle}</p>
         <Link
-          href="/contact"
+          href={`${prefix}/contact`}
           className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-md transition-transform hover:scale-[1.03] bg-green-dark"
         >
-          Request a Consultation <ArrowRight size={16} />
+          {t.cta} <ArrowRight size={16} />
         </Link>
       </section>
 
       {/* OVERVIEW */}
-      <section className="bg-white/60 border-y border-black/5">
-        <div className="max-w-3xl mx-auto px-6 py-16 space-y-5 text-slate-600 leading-relaxed">
-          {overview.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </div>
-      </section>
+      {overview && overview.length > 0 && (
+        <section className="bg-white/60 border-y border-black/5">
+          <div className="max-w-3xl mx-auto px-6 py-16 space-y-5 text-slate-600 leading-relaxed">
+            {overview.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* OUR SERVICES */}
       {services && services.length > 0 && (
         <section className="max-w-7xl mx-auto px-6 py-20">
           <div className="text-center mb-12">
-            <Eyebrow>What&apos;s Included</Eyebrow>
-            <h2 className="text-3xl font-bold font-serif mt-3 text-navy-deep">Our Services</h2>
+            <Eyebrow>{t.included}</Eyebrow>
+            <h2 className="text-3xl font-bold font-serif mt-3 text-navy-deep">{t.services}</h2>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className={`grid sm:grid-cols-2 gap-6 ${columns === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
             {services.map((s) => {
               const Icon = s.icon;
               return (
@@ -83,8 +125,8 @@ export default function ServiceDetailLayout({
       <section className="bg-white/60 border-y border-black/5">
         <div className="max-w-7xl mx-auto px-6 py-20">
           <div className="text-center mb-12">
-            <Eyebrow>Why TOXENTRA</Eyebrow>
-            <h2 className="text-3xl font-bold font-serif mt-3 text-navy-deep">Why Choose TOXENTRA?</h2>
+            <Eyebrow>{t.whyEyebrow}</Eyebrow>
+            <h2 className="text-3xl font-bold font-serif mt-3 text-navy-deep">{t.whyTitle}</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
             {whyUs.map((w) => (
@@ -98,35 +140,37 @@ export default function ServiceDetailLayout({
       </section>
 
       {/* FAQ */}
-      <section className="max-w-3xl mx-auto px-6 py-20">
-        <div className="text-center mb-10">
-          <Eyebrow>Questions</Eyebrow>
-          <h2 className="text-3xl font-bold font-serif mt-3 text-navy-deep">FAQ</h2>
-        </div>
-        <div className="space-y-3">
-          {faqs.map((f) => (
-            <details
-              key={f.q}
-              className="group bg-white rounded-xl border border-black/5 px-6 py-4 open:shadow-sm"
-            >
-              <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-semibold text-sm text-navy-deep">
-                {f.q}
-                <span className="text-green transition-transform group-open:rotate-45 text-xl leading-none">
-                  +
-                </span>
-              </summary>
-              <p className="text-sm text-slate-600 leading-relaxed mt-3">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      {faqs && faqs.length > 0 && (
+        <section className="max-w-3xl mx-auto px-6 py-20">
+          <div className="text-center mb-10">
+            <Eyebrow>{t.faqEyebrow}</Eyebrow>
+            <h2 className="text-3xl font-bold font-serif mt-3 text-navy-deep">{t.faqTitle}</h2>
+          </div>
+          <div className="space-y-3">
+            {faqs.map((f) => (
+              <details
+                key={f.q}
+                className="group bg-white rounded-xl border border-black/5 px-6 py-4 open:shadow-sm"
+              >
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-semibold text-sm text-navy-deep">
+                  {f.q}
+                  <span className="text-green transition-transform group-open:rotate-45 text-xl leading-none">
+                    +
+                  </span>
+                </summary>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* RELATED SERVICES */}
       {related && related.length > 0 && (
         <section className="max-w-7xl mx-auto px-6 pb-20">
-          <Eyebrow>Related Services</Eyebrow>
+          <Eyebrow>{t.relEyebrow}</Eyebrow>
           <h2 className="text-2xl font-bold font-serif mt-3 mb-8 text-navy-deep">
-            Explore Related Services
+            {t.relTitle}
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {related.map((r) =>
@@ -161,15 +205,15 @@ export default function ServiceDetailLayout({
           <h2 className="text-2xl md:text-3xl font-bold font-serif text-white mb-4">{ctaTitle}</h2>
           <p className="text-slate-300 mb-8 max-w-xl mx-auto">{ctaText}</p>
           <Link
-            href="/contact"
+            href={`${prefix}/contact`}
             className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold shadow-lg transition-transform hover:scale-[1.03] bg-green text-white"
           >
-            Request a Consultation <ArrowRight size={16} />
+            {t.cta} <ArrowRight size={16} />
           </Link>
         </div>
       </section>
 
-      <Footer />
+      <Footer locale={locale} />
     </>
   );
 }
