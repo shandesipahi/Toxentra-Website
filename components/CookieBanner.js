@@ -12,6 +12,8 @@ const TEXT = {
     accept: "Accept",
     decline: "Decline",
     more: "Privacy Policy",
+    tab: "Cookies",
+    close: "Close",
     href: "/privacy-policy",
   },
   tr: {
@@ -19,6 +21,8 @@ const TEXT = {
     accept: "Kabul Et",
     decline: "Reddet",
     more: "Gizlilik Politikası",
+    tab: "Çerezler",
+    close: "Kapat",
     href: "/tr/privacy-policy",
   },
   ar: {
@@ -26,6 +30,8 @@ const TEXT = {
     accept: "موافق",
     decline: "رفض",
     more: "سياسة الخصوصية",
+    tab: "ملفات تعريف الارتباط",
+    close: "إغلاق",
     href: "/ar/privacy-policy",
   },
 };
@@ -45,16 +51,19 @@ export default function CookieBanner() {
   const pathname = usePathname() || "/";
   const lang = pathname.startsWith("/tr") ? "tr" : pathname.startsWith("/ar") ? "ar" : "en";
   const t = TEXT[lang];
-  const [show, setShow] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
     let saved = null;
     try {
       saved = window.localStorage.getItem(KEY);
     } catch (e) {}
-    if (saved === "granted") updateConsent(true);
+    if (saved === "granted") {
+      updateConsent(true);
+      setDone(true);
+    }
     else if (saved === "denied") updateConsent(false);
-    else setShow(true);
   }, []);
 
   function choose(granted) {
@@ -62,40 +71,61 @@ export default function CookieBanner() {
       window.localStorage.setItem(KEY, granted ? "granted" : "denied");
     } catch (e) {}
     updateConsent(granted);
-    setShow(false);
+    setOpen(false);
+    setDone(granted);
   }
 
-  if (!show) return null;
+  const isAr = lang === "ar";
+  if (done) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-label="Cookie consent"
-      dir={lang === "ar" ? "rtl" : "ltr"}
-      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-3xl rounded-2xl border border-black/10 bg-white p-5 shadow-2xl md:flex md:items-center md:gap-6"
-    >
-      <p className="text-sm leading-relaxed text-slate-600 md:flex-1">
-        {t.msg}{" "}
-        <Link href={t.href} className="underline text-green-dark">
-          {t.more}
-        </Link>
-      </p>
-      <div className="mt-4 flex gap-3 md:mt-0 md:shrink-0">
+    <div dir={isAr ? "rtl" : "ltr"} className="fixed bottom-6 right-0 z-50 flex flex-col items-end gap-2">
+      {open ? (
+        <div
+          role="dialog"
+          aria-label="Cookie consent"
+          className="mr-4 w-[calc(100vw-2rem)] max-w-xs rounded-2xl border border-black/10 bg-white p-4 shadow-xl"
+        >
+          <p className="text-xs leading-relaxed text-slate-600">
+            {t.msg}{" "}
+            <Link href={t.href} className="underline text-green-dark">
+              {t.more}
+            </Link>
+          </p>
+          <div className="mt-3 flex gap-2">
+            <button
+              type="button"
+              onClick={() => choose(false)}
+              className="rounded-full border border-slate-300 px-4 py-1.5 text-xs font-semibold text-navy-deep hover:bg-slate-50"
+            >
+              {t.decline}
+            </button>
+            <button
+              type="button"
+              onClick={() => choose(true)}
+              className="rounded-full bg-green-dark px-4 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+            >
+              {t.accept}
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label={t.close}
+              className="ms-auto px-2 text-slate-400 hover:text-slate-600"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      ) : (
         <button
           type="button"
-          onClick={() => choose(false)}
-          className="rounded-full border border-slate-300 px-5 py-2 text-sm font-semibold text-navy-deep hover:bg-slate-50"
+          onClick={() => setOpen(true)}
+          className="rounded-l-full border border-r-0 border-black/10 bg-white/90 py-2 pl-3 pr-2 text-xs font-medium text-slate-500 shadow-md backdrop-blur hover:text-navy-deep"
         >
-          {t.decline}
+          {t.tab}
         </button>
-        <button
-          type="button"
-          onClick={() => choose(true)}
-          className="rounded-full bg-green-dark px-5 py-2 text-sm font-semibold text-white hover:opacity-90"
-        >
-          {t.accept}
-        </button>
-      </div>
+      )}
     </div>
   );
 }
