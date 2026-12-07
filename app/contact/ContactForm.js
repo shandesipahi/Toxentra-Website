@@ -122,6 +122,13 @@ export default function ContactForm({ locale = "en" }) {
         throw new Error(body.error || t.genericError);
       }
 
+      // Google Ads conversion: successful contact form submission
+      if (typeof window !== "undefined" && typeof window.gtag === "function") {
+        window.gtag("event", "conversion", {
+          send_to: "AW-18340910202/pEKKCJjdoMcdEPqo0KlE",
+        });
+      }
+
       setStatus("sent");
       form.reset();
     } catch (err) {
